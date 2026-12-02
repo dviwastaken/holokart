@@ -11,7 +11,7 @@ $og = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($og !== '' && parse_url($og, PHP_URL_HOST) . (parse_url($og, PHP_URL_PORT) ? ':' . parse_url($og, PHP_URL_PORT) : '') !== ($_SERVER['HTTP_HOST'] ?? '')) hata('Yasak', 403);
 
 oturumBaslat();
-$P = $_POST;
+$P = array_filter($_POST, 'is_string');   // dizi gönderilen alanlar (ad[]=x) yok sayılır
 $a = (string)($P['a'] ?? '');
 $metin = fn(string $alan) => trim((string)($P[$alan] ?? ''));
 
@@ -64,7 +64,7 @@ if ($a === 'giris') {
         $o['hatali'] = 0;
         return $o;
     });
-    if (!$r) hata('Kullanıcı adı veya şifre yanlış', 401, 'sifre');
+    if (!$r) hata('Kullanıcı adı veya şifre yanlış', 401); // alan işaretlenmez: adın var olduğu belli olmasın
     session_regenerate_id(true);
     $_SESSION['k'] = $k;
     $_SESSION['h'] = kimlik($r);

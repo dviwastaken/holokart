@@ -14,6 +14,10 @@ const AGIRLIK = ['yaygin' => 60, 'seyrek' => 25, 'nadir' => 10, 'epik' => 4, 'ef
 const GARANTI_AGIRLIK = ['nadir' => 70, 'epik' => 25, 'efsane' => 5];
 const DEGER = ['yaygin' => 1, 'seyrek' => 3, 'nadir' => 8, 'epik' => 20, 'efsane' => 60, 'ozel' => 99999];
 
+// Hata ayrıntısı (dosya yolu) kullanıcıya gösterilmez; sürüm bilgisi gizlenir
+ini_set('display_errors', '0');
+header_remove('X-Powered-By');
+
 // Güvenlik başlıkları (her sayfada)
 header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
 header('X-Content-Type-Options: nosniff');
