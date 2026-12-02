@@ -1,0 +1,92 @@
+[
+ {
+  "id": "temel",
+  "ad": "Temel Set",
+  "etiket": "Başlangıç",
+  "fiyat": 100,
+  "amblem": "⚡",
+  "c1": "#3a6bff",
+  "c2": "#7a3dff",
+  "c3": "#ff3d8a",
+  "agirlik": {
+   "yaygin": 60,
+   "seyrek": 25,
+   "nadir": 10,
+   "epik": 4,
+   "efsane": 1
+  },
+  "son": {
+   "seyrek": 25,
+   "nadir": 10,
+   "epik": 4,
+   "efsane": 1
+  }
+ },
+ {
+  "id": "cadilar",
+  "ad": "Cadılar Gecesi",
+  "etiket": "Cadılar Bayramı",
+  "fiyat": 150,
+  "amblem": "🎃",
+  "c1": "#ff8a1a",
+  "c2": "#7a2bd0",
+  "c3": "#1c0f3a",
+  "agirlik": {
+   "yaygin": 45,
+   "seyrek": 30,
+   "nadir": 17,
+   "epik": 6,
+   "efsane": 2
+  },
+  "son": {
+   "seyrek": 45,
+   "nadir": 35,
+   "epik": 15,
+   "efsane": 5
+  }
+ },
+ {
+  "id": "kis",
+  "ad": "Kış Masalı",
+  "etiket": "Yılbaşı",
+  "fiyat": 250,
+  "amblem": "❄",
+  "c1": "#8fd8ff",
+  "c2": "#4a8fff",
+  "c3": "#2a3fc0",
+  "agirlik": {
+   "yaygin": 25,
+   "seyrek": 30,
+   "nadir": 28,
+   "epik": 13,
+   "efsane": 4
+  },
+  "son": {
+   "seyrek": 25,
+   "nadir": 45,
+   "epik": 24,
+   "efsane": 6
+  }
+ },
+ {
+  "id": "altin",
+  "ad": "Altın Efsane",
+  "etiket": "Premium",
+  "fiyat": 400,
+  "amblem": "👑",
+  "c1": "#ffe27a",
+  "c2": "#e0a020",
+  "c3": "#8a4a10",
+  "agirlik": {
+   "seyrek": 25,
+   "nadir": 40,
+   "epik": 27,
+   "efsane": 8
+  },
+  "son": {
+   "nadir": 50,
+   "epik": 40,
+   "efsane": 10
+  }
+ }
+]

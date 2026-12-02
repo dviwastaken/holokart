@@ -1,0 +1,11 @@
+# Oturum dosyaları (PHP session)
+data/oturum/
+# Gizli ayarlar ve editör/araç klasörleri
+.env*
+.vscode/
+.idea/
+.claude/
+.omc/
+CLAUDE.md
+# Sunum çıktıları
+sunum/

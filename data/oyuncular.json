@@ -1,0 +1,108 @@
+{
+    "demo": {
+        "ad": "demo",
+        "sifre": "$2y$12$0IhRX.wweaPqoD35dCRB4OsUxBPbvQu4D\/w8zOUR96RqVml21DMmi",
+        "kayit": 1795916357,
+        "jeton": 1500,
+        "koleksiyon": {
+            "10": 3,
+            "43": 2,
+            "66": 1,
+            "37": 2,
+            "131": 1,
+            "228": 1,
+            "220": 2
+        },
+        "pakSayisi": 6,
+        "sonGunluk": 0,
+        "hatali": 0,
+        "kilit": 0,
+        "bekleyen": null,
+        "ilanlar": []
+    },
+    "ayse": {
+        "ad": "ayse",
+        "sifre": "$2y$12$Qc8fBiyjm0nKdVjNcJmvuOv5auXNT9uSjFd35jt1YZetxY45oBhMi",
+        "kayit": 1795565254,
+        "jeton": 820,
+        "koleksiyon": {
+            "16": 2,
+            "19": 1,
+            "124": 1,
+            "3": 1
+        },
+        "pakSayisi": 9,
+        "sonGunluk": 0,
+        "hatali": 0,
+        "kilit": 0,
+        "bekleyen": null,
+        "ilanlar": [
+            {
+                "id": "c3b356f8",
+                "kart": 478,
+                "t": 1796224493,
+                "tur": "sat",
+                "fiyat": 240
+            },
+            {
+                "id": "18dddf8d",
+                "kart": 425,
+                "t": 1796228093,
+                "tur": "takas",
+                "istenen": 131
+            }
+        ]
+    },
+    "mert": {
+        "ad": "mert",
+        "sifre": "$2y$12$.7cHljXJl6c4346ZGvop2OsxPzkkMimUaULp7ZsD4KbXUC5uSLFeS",
+        "kayit": 1795552322,
+        "jeton": 300,
+        "koleksiyon": {
+            "41": 2,
+            "129": 3,
+            "246": 1,
+            "444": 1
+        },
+        "pakSayisi": 4,
+        "sonGunluk": 0,
+        "hatali": 0,
+        "kilit": 0,
+        "bekleyen": null,
+        "ilanlar": [
+            {
+                "id": "f342ea6b",
+                "kart": 229,
+                "t": 1796226293,
+                "tur": "sat",
+                "fiyat": 180
+            },
+            {
+                "id": "25f3c260",
+                "kart": 471,
+                "t": 1796229893,
+                "tur": "sat",
+                "fiyat": 650
+            }
+        ]
+    },
+    "zeynep": {
+        "ad": "zeynep",
+        "sifre": "$2y$12$Ix4UgBfedAHCaINXXVi6yedkBWOhe5CfRXdm881WVTKZ5kfRX4AUO",
+        "kayit": 1795759207,
+        "jeton": 2100,
+        "koleksiyon": {
+            "376": 1,
+            "477": 1,
+            "10": 1,
+            "43": 1
+        },
+        "pakSayisi": 14,
+        "sonGunluk": 0,
+        "hatali": 0,
+        "kilit": 0,
+        "bekleyen": null,
+        "ilanlar": [],
+        "vitrin": 376
+    }
+}
