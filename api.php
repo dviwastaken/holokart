@@ -121,7 +121,7 @@ if ($a === 'liste') {
         }
         $satirlar[] = [
             'ad' => $o['ad'], 'benzersiz' => count($o['koleksiyon']), 'puan' => puan($o), 'pak' => $o['pakSayisi'],
-            'en' => $en['id'] ?? null, 'enNadir' => $en['nadir'] ?? null, 'ben' => $key === $benK,
+            'en' => $en['id'] ?? null, 'enNadir' => $en['nadir'] ?? null, 'ben' => (string)$key === $benK,   // (string): "198431" gibi adlar PHP'de int anahtar olur
         ];
     }
     usort($satirlar, fn($x, $y) => [$y['puan'], $y['benzersiz'], $x['ad']] <=> [$x['puan'], $x['benzersiz'], $y['ad']]);
@@ -147,8 +147,8 @@ if ($a === 'profil') {
 
 if ($a === 'foto') {
     $f = (string)($P['foto'] ?? '');
+    if (strlen($f) > 40000) hata('Fotoğraf: en fazla 40 KB', 400);   // boyut önce: dev girdide regex çalışmasın
     if ($f !== '' && !preg_match('#^data:image/jpeg;base64,[A-Za-z0-9+/=]+$#', $f)) hata('Fotoğraf: yalnızca JPEG', 400);
-    if (strlen($f) > 40000) hata('Fotoğraf: en fazla 40 KB', 400);
     islem(function (array &$v) use ($benK, $f) {
         ben($v);
         if ($f !== '') $v[$benK]['foto'] = $f; else unset($v[$benK]['foto']);
@@ -241,7 +241,7 @@ if ($a === 'pazar') {
             $out[] = [
                 'id' => $key . '|' . $i['id'], 'satici' => $o['ad'], 'kart' => $i['kart'], 'tur' => $i['tur'],
                 'fiyat' => $i['fiyat'] ?? null, 'istenen' => $i['istenen'] ?? null, 't' => $i['t'],
-                'guncel' => $i['guncel'] ?? null, 'benim' => $key === $benK,
+                'guncel' => $i['guncel'] ?? null, 'benim' => (string)$key === $benK,
             ];
     usort($out, fn($x, $y) => $y['t'] <=> $x['t']);
     cikti(['ilanlar' => array_slice($out, 0, 300)]);
@@ -368,6 +368,7 @@ if ($a === 'ac') {
     if (!$p) hata('Paket: geçersiz', 400);
     $adet = tamSayi($P['adet'] ?? '1', 1, 10) ?? 1;
     $havuz = array_values(array_filter(kartlar(), fn($k) => ($k['set'] ?? 'temel') === $p['id']));
+    if (!$havuz) hata('Bu pakette kart yok', 500);   // boş havuzda random_int(1, 0) hata verirdi
     $r = islem(function (array &$v) use ($benK, $p, $havuz, $adet) {
         ben($v);
         $o = &$v[$benK];
@@ -405,6 +406,23 @@ if ($a === 'tamam') {
         return acik($v[$benK]);
     });
     cikti(['oyuncu' => $r]);
+}
+
+// ================= ARENA (düello) =================
+// Kurallar inc/duel.php, maç yönetimi inc/arena.php. DuelHata fırlarsa hiçbir şey yazılmaz.
+if ($a === 'arena_izle') {
+    try { cikti(Arena::izle($benK, $P)); }
+    catch (DuelHata $e) { hata($e->getMessage(), $e->kod); }
+}
+if (strncmp($a, 'arena_', 6) === 0) {
+    try {
+        $r = islem(function (array &$v) use ($benK, $a, $P) {
+            ben($v);
+            $o = &$v[$benK];
+            return Arena::eylem($v, $o, $benK, $a, $P) + ['oyuncu' => acik($o)];
+        });
+    } catch (DuelHata $e) { hata($e->getMessage(), $e->kod); }
+    cikti($r);
 }
 
 hata('Bilinmeyen işlem', 400);

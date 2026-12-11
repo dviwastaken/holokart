@@ -12,7 +12,7 @@ if (isset($_SESSION['k'])) {
 session_write_close();
 
 // Dosya değişince tarayıcı önbelleği yenilensin
-$v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/style.css', __DIR__ . '/hareket.js', __DIR__ . '/giris.js', __DIR__ . '/tema.js']));
+$v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/style.css', __DIR__ . '/hareket.js', __DIR__ . '/giris.js', __DIR__ . '/tema.js', __DIR__ . '/arena.js', __DIR__ . '/arena.css']));
 ?>
 <!doctype html>
 <html lang="tr">
@@ -23,6 +23,7 @@ $v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/styl
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <script src="tema.js?v=<?= $v ?>"></script>
 <link rel="stylesheet" href="style.css?v=<?= $v ?>">
+<link rel="stylesheet" href="arena.css?v=<?= $v ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap">
 </head>
@@ -33,6 +34,7 @@ $v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/styl
   <nav id="menu" hidden>
     <button data-sekme="ac" class="aktif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Paket</span></button>
     <button data-sekme="koleksiyon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="16" rx="1.5"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg><span>Koleksiyon</span></button>
+    <button data-sekme="arena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4l5.5-1-1 5.5-9 9-3-3zM6 15l-3 3 3 3 3-3M4 20l2 2"/></svg><span>Arena</span></button>
     <button data-sekme="pazar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3-3M20 16H5l3 3"/></svg><span>Pazar</span></button>
     <button data-sekme="siralama"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg><span>Sıralama</span></button>
     <button data-sekme="profil"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profil</span></button>
@@ -98,6 +100,10 @@ $v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/styl
     <div id="pIzgara" class="izgara ilanlar"></div>
   </section>
 
+  <section id="s-arena" hidden>
+    <div id="arena"></div>
+  </section>
+
   <section id="s-siralama" hidden>
     <div id="tablo" class="tablo"></div>
   </section>
@@ -144,6 +150,7 @@ $v = max(array_map('filemtime', [__FILE__, __DIR__ . '/app.js', __DIR__ . '/styl
 </dialog>
 <div id="tost" role="status" aria-live="polite"></div>
 <script src="app.js?v=<?= $v ?>"></script>
+<script src="arena.js?v=<?= $v ?>"></script>
 <script src="hareket.js?v=<?= $v ?>"></script>
 <?php endif; ?>
 </body>

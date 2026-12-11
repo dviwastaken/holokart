@@ -18,6 +18,8 @@ input,select{background:#141210;color:var(--yazi);border:1px solid #443e37;borde
 /* giriş */
 .kutu{max-width:340px;margin:12vh auto;background:var(--panel);padding:22px;border-radius:8px}
 .kutu form{display:flex;flex-direction:column;gap:12px}
+#giris.kutu{width:calc(100% - 20px)}   /* 320px'te kenarlara yapışmasın */
+#sifreForm{display:flex;flex-direction:column;gap:12px;margin:0}   /* form kendisi .kutu: ".kutu form" kuralı uymuyordu */
 .sek{display:flex;gap:6px;margin-bottom:16px}
 .sek button{flex:1;background:#141210}
 .sek button.aktif{background:#e8452c}
@@ -322,6 +324,7 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 40px}
 .s-ust{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .s-ust input{flex:1;min-width:110px;padding:8px 12px}
 #ilanVer{position:sticky;bottom:0;padding:13px;font-weight:700;box-shadow:0 -10px 14px var(--panel)}
+#ilanVer:disabled{opacity:1;background:var(--cizgi);color:var(--soluk)}   /* saydam olmasın: altındaki kartlar görünmesin */
 @media (max-width:480px){.takasBar{gap:8px}.fiyat-g input{width:76px}}
 /* ilan penceresi: genişlik içeriğe göre büzülmesin */
 #ilanKutu{grid-template-columns:minmax(0,1fr)}
@@ -378,6 +381,7 @@ header{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:auto 
 #ust .kucuk.gri:hover{border-color:var(--soluk);background:transparent}
 #ust svg{width:16px;height:16px}
 #kisi{padding:3px 12px 3px 3px}
+#kisi .avatar{width:32px;height:32px;font-size:1rem;border-width:2px}   /* üst çubuğa sığsın (çubuk 56-64px) */
 footer{display:flex;align-items:center;justify-content:space-between;max-width:1000px;margin:56px auto 0;padding:20px 16px 28px;border-top:1px solid var(--cizgi);color:var(--soluk)}
 footer .marka{font-size:1.1rem;color:var(--soluk)}footer .marka .logo{width:22px;height:22px;filter:grayscale(1) opacity(.7)}
 main{padding-top:28px}
@@ -408,7 +412,9 @@ main{padding-top:28px}
   #menu button{flex:1;flex-direction:column;gap:3px;padding:9px 4px 7px;border-bottom:0;border-top:3px solid transparent;font-size:.8rem}
   #menu button.aktif{border-top-color:var(--aksan)}
   #menu svg{width:22px;height:22px}
-  #kisi span{display:none}
+  #kisi span:not(.avatar){display:none}   /* ad gizlenir, baş harf avatarı kalır */
+  #ust #kisi{padding:2px}   /* #ust .kucuk dolgusunu da ezsin */
+  #kisi .avatar{width:26px;height:26px;font-size:.85rem}   /* diğer düğmelerle aynı yükseklik (~32px) */
   .marka span{display:none}
   footer{margin-bottom:64px}
 }
@@ -447,3 +453,19 @@ header #ust{grid-column:-2}
 #tost.goster{opacity:1;transform:translate(-50%,0)}
 #tost.hata{background:#c62828}
 @media(max-width:1140px){#tost{bottom:84px}}
+
+/* telefon: üst çubuk tek satıra sığsın (logo + jeton + günlük + kişi + tema + şifre + çıkış) */
+@media(max-width:560px){
+  header{padding:0 10px;gap:8px}
+  .marka .logo{width:30px;height:30px}
+  header #ust{gap:4px;min-width:0}
+  .jeton{padding:0 4px;font-size:1.05rem}
+  #ust .kucuk{padding:5px 8px}
+  #temaBtn{min-width:32px}
+}
+@media(max-width:340px){   /* küçük telefon (320px): 6 haneli jetonla da sığsın */
+  header #ust{gap:3px}
+  .jeton{padding:0 2px;font-size:.95rem}
+  #ust .kucuk{padding:5px 6px}
+  #temaBtn{min-width:30px}
+}

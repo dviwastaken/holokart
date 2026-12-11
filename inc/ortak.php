@@ -84,7 +84,8 @@ function islem(callable $fn) {
     $fp = @fopen(OYUNCULAR, 'c+');
     if (!$fp) hata('Veri dosyası açılamadı', 500);
     flock($fp, LOCK_EX);
-    $veri = coz(stream_get_contents($fp));
+    $ham = (string)stream_get_contents($fp);
+    $veri = coz($ham);
     if ($veri === null) {
         flock($fp, LOCK_UN);
         fclose($fp);
@@ -96,8 +97,14 @@ function islem(callable $fn) {
         if ($json === false) hata('Veri kaydedilemedi', 500);
         ftruncate($fp, 0);
         rewind($fp);
-        fwrite($fp, $json);
-        fflush($fp);
+        // Yazma yarıda kalırsa (disk dolu vb.) eski içerik geri konur; dosya yarım kalmasın
+        if (fwrite($fp, $json) !== strlen($json) || !fflush($fp)) {
+            ftruncate($fp, 0);
+            rewind($fp);
+            fwrite($fp, $ham);
+            fflush($fp);
+            hata('Veri kaydedilemedi', 500);
+        }
     } finally {
         flock($fp, LOCK_UN);
         fclose($fp);
@@ -184,5 +191,9 @@ function acik(array $o): array {
         'bekleyen' => $o['bekleyen'] ?? null,
         'bekleyenPaket' => $o['bekleyenPaket'] ?? 'temel',
         'envanter' => (object)($o['envanter'] ?? []),
+        'arena' => Arena::ozet($o),
     ];
 }
+
+require_once __DIR__ . '/duel.php';
+require_once __DIR__ . '/arena.php';

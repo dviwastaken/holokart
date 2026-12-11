@@ -4,6 +4,8 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 const SIRA = ['yaygin', 'seyrek', 'nadir', 'epik', 'efsane'];
+// en nadir başta: özel, efsane, epik, nadir, seyrek, yaygın; eşitse HP yüksek önce
+const nadirSira = (a, b) => ['ozel', ...SIRA].indexOf(b.nadir) - ['ozel', ...SIRA].indexOf(a.nadir) || b.hp - a.hp;
 const RENK = {yaygin: '#9aa3b5', seyrek: '#4cc38a', nadir: '#4aa3ff', epik: '#b66cff', efsane: '#ffc83d', ozel: '#ff2d6f'};
 const NADIR = {yaygin: 'Yaygın', seyrek: 'Seyrek', nadir: 'Nadir', epik: 'Epik', efsane: 'Efsane', ozel: 'Özel'};
 const SEMBOL = {yaygin: '●', seyrek: '◆', nadir: '★', epik: '★', efsane: '✦', ozel: '❖'};
@@ -108,7 +110,8 @@ $('#gunluk').addEventListener('click', async () => {
 $$('#menu button').forEach(b => b.addEventListener('click', () => {
   $$('#menu button').forEach(x => x.classList.toggle('aktif', x === b));
   scrollTo({top: 0});
-  for (const s of ['ac', 'koleksiyon', 'pazar', 'siralama', 'profil']) $('#s-' + s).hidden = s !== b.dataset.sekme;
+  for (const s of ['ac', 'koleksiyon', 'arena', 'pazar', 'siralama', 'profil']) $('#s-' + s).hidden = s !== b.dataset.sekme;
+  if (b.dataset.sekme === 'arena') arenaAc();
   if (b.dataset.sekme === 'pazar') pazarYukle();
   if (b.dataset.sekme === 'koleksiyon') koleksiyonCiz();
   if (b.dataset.sekme === 'siralama') siralamaCiz();
@@ -226,7 +229,7 @@ function seciciCiz() {
   $('#seNadir').innerHTML = ['', ...SIRA].map(n => `<button type="button" class="cip${seNadir === n ? ' aktif' : ''}" data-n="${n}" style="--r:${RENK[n] || '#fff'}">${n ? SEMBOL[n] : 'Hepsi'}</button>`).join('');
   const q = $('#seAra').value.trim().toLocaleLowerCase('tr');
   const liste = katalog.filter(k => (seModu === 'ben' ? durum.koleksiyon[k.id] > 0 : k.id !== ilanSec)
-    && (!seNadir || k.nadir === seNadir) && (!q || k.ad.toLocaleLowerCase('tr').includes(q)));
+    && (!seNadir || k.nadir === seNadir) && (!q || k.ad.toLocaleLowerCase('tr').includes(q))).sort(nadirSira);
   $('#seIzgara').innerHTML = liste.map(k => {
     const n = durum.koleksiyon[k.id] || 0;
     return `<div class="pick" data-id="${k.id}">${seModu === 'ben' && n > 1 ? `<span class="adet">×${n}</span>` : ''}${kartHtml(k, {acik: true})}</div>`;
@@ -611,7 +614,7 @@ async function profilAc(ad) {
   if (r.hata) return;
   const ben = r.ben;
   $$('#menu button').forEach(x => x.classList.toggle('aktif', ben && x.dataset.sekme === 'profil'));
-  for (const s of ['ac', 'koleksiyon', 'pazar', 'siralama', 'profil']) $('#s-' + s).hidden = s !== 'profil';
+  for (const s of ['ac', 'koleksiyon', 'arena', 'pazar', 'siralama', 'profil']) $('#s-' + s).hidden = s !== 'profil';
   if (ben) benFoto = r.foto;
   const sahip = katalog.filter(k => r.koleksiyon[k.id]);
   const hucre = (k, ekstra = '') => `<div class="hucre">${ekstra}${kartHtml(k, {acik: true})}</div>`;

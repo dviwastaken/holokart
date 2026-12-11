@@ -1,5 +1,6 @@
 # Oturum dosyaları (PHP session)
 data/oturum/
+data/maclar/
 # Gizli ayarlar ve editör/araç klasörleri
 .env*
 .vscode/
@@ -9,3 +10,16 @@ data/oturum/
 CLAUDE.md
 # Sunum çıktıları
 sunum/
+
+# Ayar, parola, anahtar ve veritabanı dosyaları
+config*.php
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+*.pem
+*.key
+*.log
+*.orig
+*.rej
+.htpasswd
