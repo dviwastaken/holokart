@@ -166,7 +166,7 @@ main{max-width:1000px;margin:0 auto;padding:0 16px 40px}
 .sira .pn{font-weight:800;font-size:1.2rem;color:#ffc83d}
 .sira .bos{width:48px;height:48px}
 .ayrac{text-align:center;color:var(--soluk);letter-spacing:.3em}
-@media(max-width:520px){.sira{grid-template-columns:34px 44px 1fr auto}.sira .pk{display:none}}
+@media(max-width:520px){.sira{grid-template-columns:34px 44px 1fr auto}.sira .spak{display:none}}
 
 .paket::before{content:"";position:absolute;left:-30px;right:-30px;top:-30px;height:calc(30% + 30px)}
 /* sahne: nadirliğe göre arka ışık */

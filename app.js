@@ -585,7 +585,7 @@ async function siralamaCiz() {
     const en = s.en ? `<img src="${ART(s.en)}" alt="" style="--r:${RENK[s.enNadir]}">` : '<span class="bos"></span>';
     html += `<div class="sira ${s.ben ? 'ben' : ''}"><span class="no">${s.sira}</span>${en}
       <span class="ad" data-p="${esc(s.ad)}"><span>${esc(s.ad)}<small>${s.benzersiz}/${r.toplam} kart</small></span></span>
-      <span class="pk rozet">📦 ${s.pak}</span><span class="pn">${s.puan}</span></div>`;
+      <span class="spak rozet">📦 ${s.pak}</span><span class="pn">${s.puan}</span></div>`;
   }
   $('#tablo').innerHTML = html || '<div class="ayrac">—</div>';
 }

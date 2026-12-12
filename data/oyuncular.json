@@ -1,29 +1,88 @@
 {
     "demo": {
         "ad": "demo",
-        "sifre": "$2y$12$0IhRX.wweaPqoD35dCRB4OsUxBPbvQu4D\/w8zOUR96RqVml21DMmi",
-        "kayit": 1795916357,
-        "jeton": 1500,
+        "sifre": "$2y$10$vLF.hjtFu7He9rlmEf2WFO\/5KK6QY6vUM7lxdVbGPlTlbWuUqFiee",
+        "kayit": 1796848652,
+        "jeton": 1600,
         "koleksiyon": {
-            "10": 3,
+            "10": 4,
             "43": 2,
             "66": 1,
             "37": 2,
             "131": 1,
             "228": 1,
-            "220": 2
+            "220": 2,
+            "445": 1,
+            "25": 1,
+            "197": 1,
+            "63": 1
         },
-        "pakSayisi": 6,
-        "sonGunluk": 0,
+        "pakSayisi": 7,
+        "sonGunluk": 1797095660,
         "hatali": 0,
         "kilit": 0,
-        "bekleyen": null,
-        "ilanlar": []
+        "bekleyen": [
+            {
+                "id": 445,
+                "ad": "Garchomp",
+                "tip": "ejderha",
+                "nadir": "epik",
+                "hp": 170,
+                "asama": "2. Aşama",
+                "set": "temel",
+                "yeni": true
+            },
+            {
+                "id": 25,
+                "ad": "Pikachu",
+                "tip": "elektrik",
+                "nadir": "seyrek",
+                "hp": 60,
+                "asama": "Temel",
+                "set": "temel",
+                "yeni": true
+            },
+            {
+                "id": 197,
+                "ad": "Umbreon",
+                "tip": "karanlık",
+                "nadir": "nadir",
+                "hp": 105,
+                "asama": "1. Aşama",
+                "set": "temel",
+                "yeni": true
+            },
+            {
+                "id": 10,
+                "ad": "Caterpie",
+                "tip": "ot",
+                "nadir": "yaygin",
+                "hp": 40,
+                "asama": "Temel",
+                "set": "temel",
+                "yeni": false
+            },
+            {
+                "id": 63,
+                "ad": "Abra",
+                "tip": "psişik",
+                "nadir": "seyrek",
+                "hp": 50,
+                "asama": "Temel",
+                "set": "temel",
+                "yeni": true
+            }
+        ],
+        "ilanlar": [],
+        "envanter": {
+            "temel": 0
+        },
+        "bekleyenPaket": "temel"
     },
     "ayse": {
         "ad": "ayse",
-        "sifre": "$2y$12$Qc8fBiyjm0nKdVjNcJmvuOv5auXNT9uSjFd35jt1YZetxY45oBhMi",
-        "kayit": 1795565254,
+        "sifre": "$2y$10$4i7eA8JBV4mFqIX1dvU0huhKYuNBOoC\/MEDLTEl3vOzOmSCV4j4im",
+        "kayit": 1796855527,
         "jeton": 820,
         "koleksiyon": {
             "16": 2,
@@ -38,16 +97,16 @@
         "bekleyen": null,
         "ilanlar": [
             {
-                "id": "c3b356f8",
+                "id": "71228700",
                 "kart": 478,
-                "t": 1796224493,
+                "t": 1797088332,
                 "tur": "sat",
                 "fiyat": 240
             },
             {
-                "id": "18dddf8d",
+                "id": "c38363ef",
                 "kart": 425,
-                "t": 1796228093,
+                "t": 1797091932,
                 "tur": "takas",
                 "istenen": 131
             }
@@ -55,8 +114,8 @@
     },
     "mert": {
         "ad": "mert",
-        "sifre": "$2y$12$.7cHljXJl6c4346ZGvop2OsxPzkkMimUaULp7ZsD4KbXUC5uSLFeS",
-        "kayit": 1795552322,
+        "sifre": "$2y$10$Q5oFA613MWmFqus6.yC3Vu1J9dULN3.ZgjlJL8KpYnfbcftu5FTSe",
+        "kayit": 1796632997,
         "jeton": 300,
         "koleksiyon": {
             "41": 2,
@@ -71,16 +130,16 @@
         "bekleyen": null,
         "ilanlar": [
             {
-                "id": "f342ea6b",
+                "id": "e0582953",
                 "kart": 229,
-                "t": 1796226293,
+                "t": 1797090132,
                 "tur": "sat",
                 "fiyat": 180
             },
             {
-                "id": "25f3c260",
+                "id": "adbbcaa7",
                 "kart": 471,
-                "t": 1796229893,
+                "t": 1797093732,
                 "tur": "sat",
                 "fiyat": 650
             }
@@ -88,8 +147,8 @@
     },
     "zeynep": {
         "ad": "zeynep",
-        "sifre": "$2y$12$Ix4UgBfedAHCaINXXVi6yedkBWOhe5CfRXdm881WVTKZ5kfRX4AUO",
-        "kayit": 1795759207,
+        "sifre": "$2y$10$q8Sw1y9EwavRdO2jj9hreuKGqdOP3\/7rd1\/0xXGOLIjMWDtfX9G\/G",
+        "kayit": 1796463830,
         "jeton": 2100,
         "koleksiyon": {
             "376": 1,
