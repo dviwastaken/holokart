@@ -18,6 +18,8 @@ MBP 281 İnternet Programcılığı II proje ödevi: PHP + JSON + oturumlu giri�
 3. Tarayıcı: <http://localhost/pokemon-kart-acma/>
 
 Gerekenler: PHP 8.0+ (XAMPP 8.2 ile denendi), Apache `AllowOverride All` (XAMPP'te varsayılan).
+
+Apache başlarken `libssh2_crypto_engine ... php_curl.dll` hatası çıkarsa `C:\xampp\php\php.ini` içinde `extension=curl` satırının başına `;` koy (proje curl kullanmaz). Denenen ayar dosyası: [`docs/php.ini-xampp`](docs/php.ini-xampp).
 Alternatif: klasörde `php -S localhost:8000` → <http://localhost:8000/>
 
 ## Demo hesabı
